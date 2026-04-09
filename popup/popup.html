@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>adhd_clipper</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <span class="logo">📌 adhd_clipper</span>
+    <button id="btn-settings" title="설정">⚙️</button>
+  </header>
+
+  <!-- Settings Panel (기본 숨김) -->
+  <section id="settings-panel" class="hidden">
+    <h3>Confluence 설정</h3>
+    <label>Site URL
+      <input id="cf-url" type="text" placeholder="https://yoursite.atlassian.net" />
+    </label>
+    <label>Email
+      <input id="cf-email" type="email" placeholder="you@example.com" />
+    </label>
+    <label>API Token
+      <input id="cf-token" type="password" placeholder="API Token" />
+    </label>
+    <label>Space Key
+      <input id="cf-space" type="text" placeholder="예: DEV" />
+    </label>
+    <button id="btn-save-settings">저장</button>
+    <p id="settings-msg"></p>
+  </section>
+
+  <!-- Remark List -->
+  <section id="remark-panel">
+    <div id="session-title"></div>
+    <ul id="remark-list"></ul>
+    <div id="empty-state" class="hidden">
+      <p>아직 저장된 remark가 없어요.<br/>텍스트를 드래그해서 저장해보세요.</p>
+    </div>
+    <div id="actions" class="hidden">
+      <button id="btn-export">📤 Confluence로 Export</button>
+    </div>
+  </section>
+
+  <p id="status-msg"></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
